@@ -1,0 +1,6 @@
+.git
+target
+template
+*.md
+!skills/**/*.md
+new-source.sh

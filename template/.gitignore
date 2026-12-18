@@ -1,0 +1,6 @@
+target/
+# What a buffer and a bridge keep, and whatever holds a token.
+/data/
+.env
+# An editor's swap files
+.*.sw?

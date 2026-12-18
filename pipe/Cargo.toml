@@ -1,0 +1,15 @@
+[package]
+name = "inflow-pipe"
+description = "The pipe between a bridge and a relay: pinned keys, sealed messages, pairing codes"
+version.workspace = true
+edition.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+crypto_box = { version = "0.9.1", default-features = false, features = ["alloc", "salsa20"] }
+data-encoding = "2.11.1"
+getrandom = "0.4.3"
+serde.workspace = true
+serde_json.workspace = true
+subtle = "2.6.1"

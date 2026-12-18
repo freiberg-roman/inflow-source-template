@@ -1,0 +1,58 @@
+# The source by itself, and the bridge for when the hub cannot reach it.
+#
+#   docker compose up -d                       the source, on port 7200 of this machine only
+#   docker compose --profile bridge up -d      the source and a bridge that carries its feed to the hub's relay
+#
+# Beside a hub the source needs neither this file nor a published port: the hub's own compose file builds it
+# from this repository and names it in INFLOW_SOURCES (see the README).
+
+services:
+  source:
+    build: .
+    image: inflow-source-example:latest
+    restart: unless-stopped
+    environment:
+      # With a token set, every request but /healthz must carry it. Set one in .env whenever the source is
+      # reachable from anywhere but this machine.
+      INFLOW_SOURCE_TOKEN: ${INFLOW_SOURCE_TOKEN:-}
+    ports:
+      - "127.0.0.1:7200:7200"
+    # A source that keeps a buffer needs a folder for it, owned by the user it runs as:
+    # user: "${SOURCE_UID:-1000}:${SOURCE_GID:-1000}"
+    # volumes:
+    #   - ./data/source:/data
+    init: true
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
+
+  # Runs beside the source where the hub cannot reach it: behind a VPN, on a laptop. It only ever dials out.
+  # Pair it once, with a code from the hub's web app (Sources, Bridges):
+  #   docker compose --profile bridge run --rm bridge pair inflow-pair-1.…
+  # What it carries is listed in bridge.json.
+  bridge:
+    profiles: ["bridge"]
+    build:
+      context: https://github.com/freiberg-roman/inflow-source-template.git#v0.1.0
+    image: inflow-bridge:0.1.0
+    restart: unless-stopped
+    command: ["run", "--config", "/etc/inflow-bridge/bridge.json"]
+    # Whoever owns ./data/bridge, where the bridge keeps its key, its pairing and what waits to be sent.
+    user: "${BRIDGE_UID:-1000}:${BRIDGE_GID:-1000}"
+    volumes:
+      - ./data/bridge:/data
+      - ./bridge.json:/etc/inflow-bridge/bridge.json:ro
+    depends_on:
+      - source
+    init: true
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp

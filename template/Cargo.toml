@@ -1,0 +1,20 @@
+[package]
+name = "inflow-source-example"
+description = "The title of a web page as an inflow channel"
+# The source's own, raised whenever what it emits changes: the hub logs the change, which dates it.
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+# The kit: the protocol's types, a server, a buffer, a log. `axum` is the kit's version, since the source
+# hands the kit its routes.
+inflow-source = { git = "https://github.com/freiberg-roman/inflow-source-template", tag = "v0.1.0" }
+axum = { version = "0.8.9", default-features = false, features = ["http1", "json", "query", "tokio"] }
+serde = { version = "1.0.229", features = ["derive"] }
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

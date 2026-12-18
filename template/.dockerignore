@@ -1,0 +1,7 @@
+.git
+target
+data
+*.md
+compose.yml
+bridge.json*
+.env*

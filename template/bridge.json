@@ -1,0 +1,5 @@
+{
+  "channels": [
+    { "name": "example", "url": "http://source:7200/page?url=https%3A%2F%2Fexample.com%2F", "every": "30m" }
+  ]
+}
