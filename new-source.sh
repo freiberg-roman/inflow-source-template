@@ -29,6 +29,7 @@ if [[ -e "$folder" ]]; then
 fi
 
 mkdir -p "$folder"
+folder="$(cd "$folder" && pwd)"
 cp -R "$here/template/." "$folder/"
 # The template is the source "example" on port 7200.
 grep -rlZ -e example -e 7200 "$folder" --exclude=Cargo.lock --exclude=bridge.json | while IFS= read -r -d '' file; do
@@ -36,6 +37,7 @@ grep -rlZ -e example -e 7200 "$folder" --exclude=Cargo.lock --exclude=bridge.jso
     -e "s/inflow-source-example/inflow-source-$name/g" \
     -e "s/source: \"example\"/source: \"$name\"/" \
     -e "s/\"example:/\"$name:/" \
+    -e "s/example=http/$name=http/" \
     -e "s/7200/$port/g" \
     "$file"
   rm -f "$file.bak"
