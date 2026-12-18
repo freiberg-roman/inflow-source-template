@@ -12,6 +12,7 @@ use axum::extract::Query;
 use axum::routing::get;
 use inflow_source::protocol::{Descriptor, Item, Param, Template, decode, escape};
 use inflow_source::{Channel, Failure, Notices, client, fetch};
+use jiff::Timestamp;
 use serde::Deserialize;
 
 #[derive(Deserialize)]
@@ -62,6 +63,9 @@ async fn page(Query(params): Query<Params>) -> Result<Channel, Failure> {
         title: Some(title.clone()),
         // Text from upstream is escaped before it goes into HTML.
         content_html: format!("<p>The page is called <strong>{}</strong>.</p>", escape(&title)),
+        // A title has no date of its own, so the update carries the time it was noticed. The hub files an
+        // id once, which makes that the first time. Where upstream dates its things, use that date.
+        date_published: Some(Timestamp::now().to_string()),
         ..Item::default()
     };
     Ok(Channel {

@@ -11,6 +11,7 @@ publish = false
 # hands the kit its routes.
 inflow-source = { git = "https://github.com/freiberg-roman/inflow-source-template", tag = "v0.1.0" }
 axum = { version = "0.8.9", default-features = false, features = ["http1", "json", "query", "tokio"] }
+jiff = "1.1.0"
 serde = { version = "1.0.229", features = ["derive"] }
 tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros"] }
 
