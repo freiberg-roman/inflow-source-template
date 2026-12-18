@@ -42,6 +42,19 @@ The last line ends with `ok: this is a channel the hub can pull.` From there, `s
 what it reads, keep its shape. [`skills/inflow-new-source/SKILL.md`](skills/inflow-new-source/SKILL.md) is
 the full guide, written for an agent and readable by a person.
 
+## With a coding agent
+
+The two skills in [`skills/`](skills) are what an agent needs: `inflow-new-source` goes from "I want to follow
+this" to a source that runs, beside the hub, elsewhere, or behind a bridge; `inflow-fix-source` goes from an
+entry of the hub's log to a repair. An agent started in a checkout of this repository finds them by itself
+(`.claude/skills`). To have them in every repository on a machine, link them into the agent's own folder:
+
+```sh
+mkdir -p ~/.claude/skills && ln -s "$PWD"/skills/* ~/.claude/skills/
+```
+
+A hub hands the same two skills out (Settings, *CLI and agents*), and so does `inflow skill new-source`.
+
 ## How a source reaches a hub
 
 | Where the source runs | How |
